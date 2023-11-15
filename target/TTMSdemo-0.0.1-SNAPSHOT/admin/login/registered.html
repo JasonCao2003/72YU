@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Toto剧院票务管理系统员工注册</title>
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <meta name="viewport" content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=1,target-densitydpi=low-dpi" />
+    <!-- <meta name="viewport" content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=0.8,target-densitydpi=low-dpi" /> -->
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 内部样式表 */
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background-color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 5px;
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            border-color: #5bc0de;
+        }
+
+        .btn-primary,
+        .btn-warning {
+            border: none;
+            background-color: #5bc0de;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn-primary:hover,
+        .btn-warning:hover {
+            background-color: #337ab7;
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="../../css/ace.min.css" class="ace-main-stylesheet" id="main-ace-style" />
+    <link rel="stylesheet" href="../../css/font-awesome.min.css" />
+    <script src="../../js/jquery-2.1.3.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+        function registered() {
+            var form = document.getElementById("myform");
+            if (form.dict_id.value == "" || form.emp_no.value == "" || form.emp_name.value == "" || form.emp_gender.value == "" ||
+                form.emp_telnum.value == "" || form.emp_email.value == "" || form.emp_pwd.value == "" || form.emp_status.value == "") {
+                alert("请填写完整信息");
+                return;
+            }
+
+            var url = "../../EmployeeServlet";
+            if (window.XMLHttpRequest)
+                req = new XMLHttpRequest();
+            else if (window.ActiveXObject)
+                req = new ActiveXObject("Microsoft.XMLHTTP");
+            if (req) {
+                //采用POST方式，异步传输
+                req.open("post", url, true);
+                //POST方式，必须加入如下头信息设定
+                req.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                req.onreadystatechange = registeredComplete;
+
+                req.send("type=registered&dict_id=" + document.getElementById("dict_id").value + "&emp_no=" + document.getElementById("emp_no").value + "&emp_name=" + document.getElementById("emp_name").value + "&emp_gender=" + document.getElementById("emp_gender").value + "&emp_telnum=" + document.getElementById("emp_telnum").value + "&emp_email=" + document.getElementById("emp_email").value + "&emp_pwd=" + document.getElementById("emp_pwd").value + "&emp_status=" + document.getElementById("emp_status").value);
+
+            }
+        }
+
+        function registeredComplete() {
+            if (req.readyState == 4 && req.status == 200) {
+                if (req.responseText == 1) {
+                    alert("注册成功!请登录。");
+                    window.location = './login.html';
+                } else if (req.responseText == 0) {
+                    alert("注册失败！")
+                } else if (req.responseText == 2) {
+                    alert("用户名已存在!请重新登录。")
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+<div class="container">
+    <h2 style="text-align: center; margin-bottom: 20px;">Toto剧院票务管理系统员工注册</h2>
+    <!-- 增加员工信息 -->
+    <form id="myform" class="form-horizontal" role="form" action="#" method="post">
+        <input type="hidden" id="type" name="type">
+        <div class="form-group">
+            <label class="col-sm-3 control-label">编号</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_id" id="emp_id" disabled="disabled">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">dict_id</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="dict_id" id="dict_id" placeholder="">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">emp_no</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_no" id="emp_no" placeholder="注册部门">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">姓名</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_name" id="emp_name" placeholder="请输入姓名">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">性别</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_gender" id="emp_gender" placeholder="请输入性别">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">电话</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_telnum" id="emp_telnum" placeholder="请输入电话号">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">邮箱</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_email" id="emp_email" placeholder="请输入注册邮箱">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">密码</label>
+            <div class="col-sm-9">
+                <input type="password" class="form-control" name="emp_pwd" id="emp_pwd" placeholder="">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">员工状态</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" name="emp_status" id="emp_status" placeholder="请输员工状态">
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-3 control-label"></div>
+            <div class="col-sm-9">
+                <button type="button" class="btn btn-primary" onclick="registered()">提交</button>
+                <button type="button" class="btn btn-warning" onclick="javascript:window.location='login.html'">返回</button>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>员工登录</title>
+    <!-- 若页面需默认用极速核，增加标签：-->
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=0.8,target-densitydpi=low-dpi" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta name="viewport" content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=1,target-densitydpi=low-dpi" />
+    <!-- <meta name="viewport" content="width=device-width,user-scalable=yes, minimum-scale=0.4, initial-scale=0.8,target-densitydpi=low-dpi" /> -->
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 内部样式表 */
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background-color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 5px;
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            border-color: #5bc0de;
+        }
+
+        .btn-primary,
+        .btn-warning {
+            border: none;
+            background-color: #5bc0de;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn-primary:hover,
+        .btn-warning:hover {
+            background-color: #337ab7;
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="../../css/ace.min.css" class="ace-main-stylesheet" id="main-ace-style" />
+    <link rel="stylesheet" href="../../css/font-awesome.min.css" />
+    <script src="../../js/jquery-2.1.3.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+<!--    <link rel="stylesheet" href="../../css/login.css">-->
+    <script src="../../js/jquery-2.1.3.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <style>
+        .login {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    </style>
+    <script type="text/javascript">
+        function login() {
+            var url = "../../EmployeeServlet";
+            if (window.XMLHttpRequest)
+                req = new XMLHttpRequest();
+            else if (window.ActiveXObject)
+                req = new ActiveXObject("Microsoft.XMLHTTP");
+            if (req) {
+                //采用POST方式，异步传输
+                req.open("post", url, true);
+                //POST方式，必须加入如下头信息设定
+                req.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                req.onreadystatechange = loginComplete;
+                req.send("type=login&emp_name=" + document.getElementById("emp_name").value + "&emp_no=" + document.getElementById("emp_no").value + "&emp_pwd=" + document.getElementById("emp_pwd").value);
+            }
+        }
+
+        function loginComplete() {
+            if (req.readyState == 4 && req.status == 200) {
+                if (req.responseText == 1) {
+                    window.location = '../studio/index.html';	//管理员
+                }else if(req.responseText == 2){
+                	move()
+                	//window.location = '../../conductor/saleticket/index.html';	//售票员
+                } 
+                else if(req.responseText == 3) {
+                	window.location = '../../financial/conductor/index.html';	//财务员
+                }else {
+                    alert("账号或密码输入错误，请重新输入！")
+                }
+            }
+        }
+        function move(){
+        	 var url = "../../EmployeeServlet";
+             if (window.XMLHttpRequest)
+                 req = new XMLHttpRequest();
+             else if (window.ActiveXObject)
+                 req = new ActiveXObject("Microsoft.XMLHTTP");
+             if (req) {
+                 //采用POST方式，异步传输
+                 req.open("post", url, true);
+                 //POST方式，必须加入如下头信息设定
+                 req.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+                 req.onreadystatechange = moveComplete;
+                 req.send("type=search1&emp_name=" + document.getElementById("emp_name").value );
+             }
+             
+        }
+        function moveComplete(){
+        	if (req.readyState == 4 && req.status == 200) {
+               
+               	var id=req.responseText;
+               	window.location = '../../conductor/saleticket/index.html?id='+id;	//售票员
+               
+                
+            }
+        }
+    </script>
+</head>
+
+<body class="login-bg">
+    <div class="login layui-anim layui-anim-up">
+        <div style="text-align:center"><img src="../../images/logo/totologo1.png" width="230px"><br><br></div>
+<!--        <div style="text-align:center"><img src="../../images/back.png" width="255px" height="97px"><br><br></div>-->
+        <div class="message" style="font-size:20px">toto剧院员工角色管理系统</div>
+        <div id="darkbannerwrap"></div>
+
+        <form method="post" class="layui-form" action="" >
+            <input type="text" name="emp_name" id="emp_name" placeholder="用户名" value="" class="layui-input">
+            <hr class="hr15">
+            <input type="text" name="emp_no" id="emp_no" placeholder="emp_no" value="" class="layui-input">
+<!--            管理员（admin）;售票员（conductor）；财务（financial）-->
+            <hr class="hr15">
+            <input type="password" name="emp_pwd" id="emp_pwd" placeholder="密码" value="" class="layui-input">
+            <hr class="hr15">
+            <input type="button" value="登录" style="font-size:18px;width:100%;" onclick="login()">
+            <hr class="hr20">
+            <input type="button" value="注册" style="font-size:18px;width:100%;" onclick="javascript:window.location='registered.html'">
+            <hr class="hr20">
+        </form>
+    </div>
+</body>
+
+</html>
